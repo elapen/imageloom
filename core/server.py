@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ImageLoom core server: queue + HTTP API + Studio UI around stable-diffusion.cpp (sd-cli).
 
-Engine: Qwen-Image 2.1 Turbo, Q8_0 denoiser (AtomicChat GGUF) + abliterated Q8_0 Qwen3-VL text
+Engine: Qwen-Image 2.1 Turbo, Q8_0 denoiser (AtomicChat GGUF) + Uncensored Q8_0 Qwen3-VL text
 encoder (AtomicChat) + Comfy-Org VAE, run by the official stable-diffusion.cpp `sd-cli` (Metal).
 Modes: `generate` (text to image) and `edit` (1-3 reference images + an instruction).
 Each job is one `sd-cli` subprocess, one job at a time: on a 16 GB Mac the subprocess hands every
@@ -121,8 +121,8 @@ MODELS = DATA / "models" / "qwen21-turbo-q8-uncensored"
 DEFAULTS = {
     "port": 7870,
     "diffusion": str(MODELS / "Qwen-Image-2.1-Turbo-Q8_0.gguf"),
-    "llm": str(MODELS / "Qwen-Image-2.1-Turbo-Abliterated-Uncensored-Q8_0.gguf"),
-    "mmproj": str(MODELS / "mmproj-Qwen-Image-2.1-Turbo-Abliterated-Uncensored-F16.gguf"),
+    "llm": str(MODELS / "Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf"),
+    "mmproj": str(MODELS / "mmproj-Qwen-Image-2.1-Turbo-Uncensored-F16.gguf"),
     "vae": str(MODELS / "vae" / "qwen_image_2.1_vae_bf16.safetensors"),
     "min_bytes": {"diffusion": 7.5e9, "llm": 8.6e9, "vae": 0.6e9},
     "min_bytes_mmproj": 1.1e9,
@@ -1022,8 +1022,8 @@ class Cancelled(Exception):
 def components() -> list[dict]:
     """Everything the app needs besides its own code. Sizes are the exact upstream byte counts."""
     q8 = "Qwen-Image-2.1-Turbo-Q8_0.gguf"
-    enc = "Qwen-Image-2.1-Turbo-Abliterated-Uncensored-Q8_0.gguf"
-    mm = "mmproj-Qwen-Image-2.1-Turbo-Abliterated-Uncensored-F16.gguf"
+    enc = "Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf"
+    mm = "mmproj-Qwen-Image-2.1-Turbo-Uncensored-F16.gguf"
     up = Path(CFG["upscale_dir"])
     return [
         {"id": "engine", "group": "engine", "label": "stable-diffusion.cpp engine", "note": "bundled with the app; downloaded only if missing", "kind": "engine", "size": 33_000_000, "required": True},

@@ -620,9 +620,9 @@ def cmd_doctor(_: argparse.Namespace) -> int:
     models = DATA / "models" / "qwen21-turbo-q8-uncensored"
     for label, rel, need, required in [
         ("denoiser Q8", "Qwen-Image-2.1-Turbo-Q8_0.gguf", 7.5e9, True),
-        ("encoder Q8 (no refusals)", "Qwen-Image-2.1-Turbo-Abliterated-Uncensored-Q8_0.gguf", 8.6e9, True),
+        ("encoder Q8 (no refusals)", "Qwen-Image-2.1-Turbo-Uncensored-Q8_0.gguf", 8.6e9, True),
         ("VAE", "vae/qwen_image_2.1_vae_bf16.safetensors", 0.6e9, True),
-        ("vision (editing)", "mmproj-Qwen-Image-2.1-Turbo-Abliterated-Uncensored-F16.gguf", 1.1e9, False),
+        ("vision (editing)", "mmproj-Qwen-Image-2.1-Turbo-Uncensored-F16.gguf", 1.1e9, False),
     ]:
         f = models / rel
         good = f.is_file() and f.stat().st_size >= need
