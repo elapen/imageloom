@@ -1525,11 +1525,12 @@ class Submitting(LiveCase):
         self.addCleanup(shutil.rmtree, d, True)
         (d / "t.txt").write_text("hello")
         (d / "fake.png").write_bytes(b"text pretending to be a picture")
+        (d / "hosts").write_text("not a picture")
         before = self.jobs_now()
         uploads = set((server.OUT / "_uploads").glob("*")) if (server.OUT / "_uploads").exists() else set()
         for tool_name, base in (("edit_image", {"instruction": "x"}), ("upscale_image", {"target": "2x"}), ("export_image", {"format": "png"})):
             for path, text in ((str(d / "missing.png"), "no such file"), (str(d), "not a file"), (str(d / "t.txt"), "not an image file"), (str(d / "fake.png"), "does not contain a picture"),
-                               ("/etc/hosts", "not an image file"), ("../../../etc/passwd", "image_path"), ("", "image_path")):
+                               (str((d / "hosts").resolve()), "not an image file"), ("../../../etc/passwd", "image_path"), ("", "image_path")):
                 with self.subTest(tool=tool_name, path=path):
                     r = self.mcp.tool(tool_name, {"image_path": path, **base})
                     self.assertTrue(r["isError"])

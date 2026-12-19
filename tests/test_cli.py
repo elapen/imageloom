@@ -60,7 +60,10 @@ class Sandbox(unittest.TestCase):
     def start_server(self, **env) -> subprocess.Popen:
         log = open(self.home / f"server-{len(self.procs)}.log", "w+b")
         self.addCleanup(log.close)
-        p = subprocess.Popen([sys.executable, str(SERVER_PY)], stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=self.env(**env))
+        # On Windows CTRL_BREAK_EVENT targets a process group, not an arbitrary PID.
+        flags = 0 if POSIX else subprocess.CREATE_NEW_PROCESS_GROUP
+        p = subprocess.Popen([sys.executable, str(SERVER_PY)], stdout=log, stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, env=self.env(**env), creationflags=flags)
         p.logfile = log  # type: ignore[attr-defined]
         self.procs.append(p)
         return p
