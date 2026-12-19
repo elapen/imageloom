@@ -1343,18 +1343,19 @@ class ModelsAdd(unittest.TestCase):
         shared = root / "_shared" / "ae.safetensors"
         keep_other = root / "_shared" / "used-by-other.safetensors"
         outside = self.tmp / "users-own-file.safetensors"
-        for p in (mine, shared, keep_other, outside):
+        unrelated = self.tmp / "hosts"
+        for p in (mine, shared, keep_other, outside, unrelated):
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(b"x" * 10)
         mine.with_name("w.safetensors.part").write_bytes(b"partial")
-        self.reg.add({"id": "m1", "name": "m1", "family": "sdxl", "files": {"checkpoint": str(mine), "vae": str(shared), "x": str(keep_other), "o": str(outside), "evil": "/etc/hosts"}, "status": "ready"})
+        self.reg.add({"id": "m1", "name": "m1", "family": "sdxl", "files": {"checkpoint": str(mine), "vae": str(shared), "x": str(keep_other), "o": str(outside), "evil": str(unrelated)}, "status": "ready"})
         self.reg.add({"id": "m2", "name": "m2", "family": "sdxl", "files": {"checkpoint": str(root / "m2" / "q.safetensors"), "vae": str(keep_other)}, "status": "ready"})
         server.models_delete("m1")
         self.assertEqual(sorted(p.name for p in self.trashed), ["ae.safetensors", "w.safetensors"])
         self.assertTrue(outside.exists(), "files outside the models folder are never deleted")
         self.assertTrue(keep_other.exists(), "files another model still uses stay")
         self.assertFalse(mine.with_name("w.safetensors.part").exists())
-        self.assertTrue(Path("/etc/hosts").exists())
+        self.assertEqual(unrelated.read_bytes(), b"x" * 10)
         self.assertIsNone(self.reg.get("m1"))
         self.assertFalse((root / "m1").exists(), "the emptied model folder is removed")
 
