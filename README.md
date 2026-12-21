@@ -13,6 +13,8 @@ No cloud, no account, no Python setup, nothing leaves your computer.
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20(Apple%20Silicon)%20%C2%B7%20Windows%20(experimental)-lightgrey)](#download)
 [![Engine](https://img.shields.io/badge/engine-stable--diffusion.cpp-orange)](https://github.com/leejet/stable-diffusion.cpp)
 [![Русский](https://img.shields.io/badge/README-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-blue)](README.ru.md)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-elapen-imageloom-4f7472dc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-elapen-imageloom-4f7472dc)
+
 
 <img src="docs/images/demo.gif" width="860" alt="ImageLoom tour: chat, model and effort pickers, add a model from a link, gallery">
 
