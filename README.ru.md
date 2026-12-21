@@ -11,6 +11,8 @@
 [![Релиз](https://img.shields.io/github/v/release/elapen/imageloom?color=4a5cff)](https://github.com/elapen/imageloom/releases/latest)
 [![Лицензия: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![English](https://img.shields.io/badge/README-English-blue)](README.md)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-elapen-imageloom-4f7472dc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-elapen-imageloom-4f7472dc)
+
 
 <img src="docs/images/demo.gif" width="860" alt="Тур по ImageLoom: чат, выбор модели и усилия, добавление модели по ссылке, галерея">
 
